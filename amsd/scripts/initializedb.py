@@ -7,7 +7,6 @@ from clld.cliutil import Data
 from clld.db import fts
 from clld.db.meta import DBSession
 from clld.db.models import common
-from clldutils.path import Path
 from csvw.dsv import reader
 from clldutils.misc import nfilter
 
@@ -20,7 +19,7 @@ def _dicts(data_file_path, name):
 
 
 def main(args):
-    data_file_path = args.cldf.directory.parent.parent / 'amsd-data'
+    data_file_path = args.cldf.directory.parent
     media = {r['ID']: r for r in reader(data_file_path / 'cldf/media.csv', dicts=True)}
     dicts = functools.partial(_dicts, data_file_path)
     data = Data()
