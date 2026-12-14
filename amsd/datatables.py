@@ -67,7 +67,7 @@ class AmsdContributions(Contributions):
         if was_prefiltered:
             query = query.filter(Contribution.pk.in_([i for i, in contr_pks]))
 
-        return query.outerjoin(x_keywords, keywords).options(
+        return query.outerjoin(x_keywords).outerjoin(keywords).options(
             joinedload(MessageStick._files)).distinct()
 
     def col_defs(self):
